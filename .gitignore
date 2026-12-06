@@ -1,0 +1,13 @@
+# Generated and local files
+.DS_Store
+Thumbs.db
+*.class
+*.jar
+*.exe
+*.obj
+*.o
+bin/
+obj/
+target/
+.idea/
+.vscode/
