@@ -49,3 +49,7 @@ dmd -m64 -O -ofsaddle.exe -L/DEFAULTLIB:legacy_stdio_definitions Main.d
 ```
 
 Последняя команда демонстрирует ошибку: число потоков должно быть положительным. На небольшой матрице создание потоков может занимать больше времени, чем сам поиск.
+
+## Видео
+
+[Видео по заданию 1.2 на Google Диске](https://drive.google.com/file/d/1vH4B2fWbqONlgmqDlzBEAqwGuXM3LcsM/view?usp=drivesdk)

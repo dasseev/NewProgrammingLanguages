@@ -49,3 +49,7 @@ gnatmake -gnat2022 -O2 main.adb -o intersections.exe -largs -static
 ```
 
 При двадцати запрошенных задачах в примере создаются семь рабочих. Последняя команда демонстрирует ошибку: число задач должно быть положительным.
+
+## Видео
+
+[Видео по заданию 1.4 на Google Диске](https://drive.google.com/file/d/1YY30LPwCIH-MJnmzdu3wmOikrtbqAHrK/view?usp=drivesdk)
