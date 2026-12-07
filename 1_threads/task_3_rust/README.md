@@ -49,3 +49,7 @@ rustc --edition=2021 -O main.rs -o prefixes.exe
 ```
 
 Последняя команда демонстрирует ошибку: ноль потоков недопустим. На коротком входе создание потоков может занимать больше времени, чем последовательный расчёт.
+
+## Видео
+
+[Видео по заданию 1.3 на Google Диске](https://drive.google.com/file/d/19qpTAwIXTA_tR2alGzwcxtWek5prDRp8/view?usp=drivesdk)
