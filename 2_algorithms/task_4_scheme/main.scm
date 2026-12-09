@@ -1,0 +1,93 @@
+;; Scheme, Gauche. Input is data, not evaluated program text.
+(define (fail message) (raise message))
+(define (whole? x) (and (integer? x) (exact? x)))
+
+(define (load-events path)
+  (let ((events
+         (call-with-input-file path
+           (lambda (port)
+             (let ((data (read port)))
+               (if (not (eof-object? (read port))) (fail "Extra data after the list."))
+               data)))))
+    (if (not (list? events)) (fail "Expected a list of activities."))
+    (let validate ((rest events) (ids '()) (result '()))
+      (if (null? rest) (reverse result)
+          (let ((event (car rest)))
+            (if (not (and (list? event) (= (length event) 4)))
+                (fail "Each activity needs id, start, end and utility."))
+            (let* ((raw-id (car event))
+                   (id (cond ((symbol? raw-id) (symbol->string raw-id))
+                             ((string? raw-id) raw-id)
+                             (else (fail "Invalid activity identifier."))))
+                   (start (cadr event)) (end (caddr event)) (value (cadddr event)))
+              (if (or (= (string-length id) 0) (member id ids))
+                  (fail "Identifiers must be nonempty and unique."))
+              (if (not (and (whole? start) (whole? end) (whole? value)
+                            (<= 0 start) (< start end) (<= end 1440) (<= 0 value)))
+                  (fail "Invalid interval or utility."))
+              (validate (cdr rest) (cons id ids) (cons (list id start end value) result))))))))
+
+(define (sort-events events)
+  (sort events
+    (lambda (a b)
+      (or (< (caddr a) (caddr b))
+          (and (= (caddr a) (caddr b)) (< (cadr a) (cadr b)))))))
+
+;; The last earlier activity with end <= current start, found by binary search.
+(define (previous-index events index)
+  (let ((start (cadr (vector-ref events index))))
+    (let loop ((low 0) (high (- index 1)) (answer -1))
+      (if (> low high) answer
+          (let ((middle (quotient (+ low high) 2)))
+            (if (<= (caddr (vector-ref events middle)) start)
+                (loop (+ middle 1) high middle)
+                (loop low (- middle 1) answer)))))))
+
+(define (solve events)
+  (let* ((events (list->vector (sort-events events)))
+         (count (vector-length events))
+         (best (make-vector (+ count 1) 0))
+         (previous (make-vector count -1)))
+    (let fill ((index 0))
+      (if (< index count)
+          (let* ((p (previous-index events index))
+                 (include (+ (cadddr (vector-ref events index)) (vector-ref best (+ p 1))))
+                 (exclude (vector-ref best index)))
+            (vector-set! previous index p)
+            (vector-set! best (+ index 1) (max include exclude))
+            (fill (+ index 1)))))
+    (let restore ((k count) (selected '()))
+      (cond ((= k 0) (cons (vector-ref best count) selected))
+            ((= (vector-ref best k) (vector-ref best (- k 1)))
+             (restore (- k 1) selected))
+            (else
+             (restore (+ (vector-ref previous (- k 1)) 1)
+                      (cons (vector-ref events (- k 1)) selected)))))))
+
+(define (run arguments)
+  (cond ((equal? arguments '("--help"))
+         (display "Usage: gosh main.scm <activities.scm>\n") 0)
+        ((not (= (length arguments) 1)) (fail "Provide one activity file."))
+        (else
+         (let* ((events (load-events (car arguments))) (answer (solve events)))
+           (display "Maximum utility: ") (display (car answer)) (newline)
+           (display "Selected: ") (display (length (cdr answer))) (newline)
+           (display "id\tstart\tend\tutility\n")
+           (for-each
+             (lambda (event)
+               (display (car event)) (display #\tab)
+               (display (cadr event)) (display #\tab)
+               (display (caddr event)) (display #\tab)
+               (display (cadddr event)) (newline))
+             (cdr answer))
+           0))))
+
+(define (main args)
+  (guard (error
+          (else
+            (display "Error: " (current-error-port))
+            (display (if (string? error) error "Cannot read file or invalid Scheme data.")
+                     (current-error-port))
+            (newline (current-error-port))
+            2))
+    (run (cdr args))))
