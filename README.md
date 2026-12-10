@@ -38,12 +38,12 @@
 
 Каталог: `2_algorithms/`
 
-| № | Задача | Язык |
-|---|---|---|
-| 2.1 | [Рекурсивный поиск кратчайшей цепочки сложений для вычисления степени](2_algorithms/task_1_haskell/README.md) | Haskell |
-| 2.2 | [Рекурсивный поиск слова в сетке без повторного посещения клеток](2_algorithms/task_2_prolog/README.md) | Prolog |
-| 2.3 | [Оптимальный раскрой прямоугольной заготовки по таблице цен](2_algorithms/task_3_ocaml/README.md) | OCaml |
-| 2.4 | [Выбор непересекающихся занятий с максимальной суммарной полезностью](2_algorithms/task_4_scheme/README.md) | Scheme |
+| № | Задача | Язык | Видео |
+|---|---|---|---|
+| 2.1 | [Рекурсивный поиск кратчайшей цепочки сложений для вычисления степени](2_algorithms/task_1_haskell/README.md) | Haskell | [Видео](https://drive.google.com/file/d/1EEHHPqDT9bRniHEA4BqHPJXyIlkwlyyL/view?usp=drivesdk) |
+| 2.2 | [Рекурсивный поиск слова в сетке без повторного посещения клеток](2_algorithms/task_2_prolog/README.md) | Prolog | [Видео](https://drive.google.com/file/d/1zfDlthWkmQOZGOV0QDccwjNHd4Ydm16D/view?usp=drivesdk) |
+| 2.3 | [Оптимальный раскрой прямоугольной заготовки по таблице цен](2_algorithms/task_3_ocaml/README.md) | OCaml | [Видео](https://drive.google.com/file/d/1G73pR8yiA-otSed4vSWQKZeIzkxi38lz/view?usp=drivesdk) |
+| 2.4 | [Выбор непересекающихся занятий с максимальной суммарной полезностью](2_algorithms/task_4_scheme/README.md) | Scheme | [Видео](https://drive.google.com/file/d/1QQHC1R4Bc67vU1csFJ-_wOGVm1CPtH2q/view?usp=drivesdk) |
 
 ### 2.1. Рекурсивный поиск кратчайшей цепочки сложений для вычисления степени
 
