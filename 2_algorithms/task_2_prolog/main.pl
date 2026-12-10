@@ -79,7 +79,13 @@ report_error(Error) :-
     message_to_string(Error, Message),
     format(user_error, 'Error: ~w~n', [Message]), halt(2).
 
+configure_output(Stream) :-
+    % The native Windows console uses wchar_t; keep its Unicode encoding.
+    ( stream_property(Stream, encoding(wchar_t)) -> true
+    ; set_stream(Stream, encoding(utf8))
+    ).
+
 main :-
-    set_stream(user_output, encoding(utf8)),
-    set_stream(user_error, encoding(utf8)),
+    configure_output(user_output),
+    configure_output(user_error),
     catch(run, Error, report_error(Error)), halt(0).
