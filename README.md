@@ -11,12 +11,12 @@
 
 Каталог: `1_threads/`
 
-| № | Задача | Язык |
-|---|---|---|
-| 1.1 | [Параллельный расчёт автокорреляции сигнала на разных сдвигах](1_threads/task_1_kotlin/README.md) | Kotlin |
-| 1.2 | [Параллельный поиск седловых точек матрицы](1_threads/task_2_d/README.md) | D |
-| 1.3 | [Параллельный расчёт длины общего префикса для пар строк](1_threads/task_3_rust/README.md) | Rust |
-| 1.4 | [Параллельная проверка пересечений отрезков с окружностью](1_threads/task_4_ada/README.md) | Ada |
+| № | Задача | Язык | Видео |
+|---|---|---|---|
+| 1.1 | [Параллельный расчёт автокорреляции сигнала на разных сдвигах](1_threads/task_1_kotlin/README.md) | Kotlin | [Видео](https://drive.google.com/file/d/1ZpBIUfX_hL-ADBvuVzFIpKvIQGOM8Tqh/view?usp=drivesdk) |
+| 1.2 | [Параллельный поиск седловых точек матрицы](1_threads/task_2_d/README.md) | D | [Видео](https://drive.google.com/file/d/1vH4B2fWbqONlgmqDlzBEAqwGuXM3LcsM/view?usp=drivesdk) |
+| 1.3 | [Параллельный расчёт длины общего префикса для пар строк](1_threads/task_3_rust/README.md) | Rust | [Видео](https://drive.google.com/file/d/19qpTAwIXTA_tR2alGzwcxtWek5prDRp8/view?usp=drivesdk) |
+| 1.4 | [Параллельная проверка пересечений отрезков с окружностью](1_threads/task_4_ada/README.md) | Ada | [Видео](https://drive.google.com/file/d/1YY30LPwCIH-MJnmzdu3wmOikrtbqAHrK/view?usp=drivesdk) |
 
 ### 1.1. Параллельный расчёт автокорреляции сигнала на разных сдвигах
 
@@ -65,12 +65,12 @@
 
 Каталог: `3_io/`
 
-| № | Задача | Язык |
-|---|---|---|
-| 3.1 | [Сборка текстового документа по файлу манифеста](3_io/task_1_perl/README.md) | Perl |
-| 3.2 | [Консольный редактор числовой матрицы с сохранением в файл](3_io/task_2_lua/README.md) | Lua |
-| 3.3 | [Проверка комплекта файлов по описи](3_io/task_3_ruby/README.md) | Ruby |
-| 3.4 | [Постраничный просмотр текстового файла с закладками](3_io/task_4_nim/README.md) | Nim |
+| № | Задача | Язык | Видео |
+|---|---|---|---|
+| 3.1 | [Сборка текстового документа по файлу манифеста](3_io/task_1_perl/README.md) | Perl | [Видео](https://drive.google.com/file/d/1Xh83xXO3HNUdFnNOWV-sqIsUbukz6Idk/view?usp=drivesdk) |
+| 3.2 | [Консольный редактор числовой матрицы с сохранением в файл](3_io/task_2_lua/README.md) | Lua | [Видео](https://drive.google.com/file/d/1Y-rb0IweI5n5aB2fMI1sOzoDZw9Wqqen/view?usp=drivesdk) |
+| 3.3 | [Проверка комплекта файлов по описи](3_io/task_3_ruby/README.md) | Ruby | [Видео](https://drive.google.com/file/d/1fjOFlQoj0VRQf7RNkkgUKmkf1uB42JNi/view?usp=drivesdk) |
+| 3.4 | [Постраничный просмотр текстового файла с закладками](3_io/task_4_nim/README.md) | Nim | [Видео](https://drive.google.com/file/d/1a7hgzqx-2BB1rYSydE7qhPetVaGpE3jc/view?usp=drivesdk) |
 
 ### 3.1. Сборка текстового документа по файлу манифеста
 
@@ -92,12 +92,12 @@
 
 Каталог: `4_client_server/`
 
-| № | Задача | Язык |
-|---|---|---|
-| 4.1 | [TCP сервис расчёта стоимости доставки по весу и габаритам](4_client_server/task_1_erlang/README.md) | Erlang |
-| 4.2 | [Сетевая подписка на показания виртуальных датчиков](4_client_server/task_2_elixir/README.md) | Elixir |
-| 4.3 | [Передача файла по TCP с возобновлением загрузки](4_client_server/task_3_groovy/README.md) | Groovy |
-| 4.4 | [TCP сервис поиска общих свободных промежутков двух расписаний](4_client_server/task_4_fsharp/README.md) | F# |
+| № | Задача | Язык | Видео |
+|---|---|---|---|
+| 4.1 | [TCP сервис расчёта стоимости доставки по весу и габаритам](4_client_server/task_1_erlang/README.md) | Erlang | [Видео](https://drive.google.com/file/d/12OEXV-dTT7VQzk6ltHeZ8oGdflprFnfW/view?usp=drivesdk) |
+| 4.2 | [Сетевая подписка на показания виртуальных датчиков](4_client_server/task_2_elixir/README.md) | Elixir | [Видео](https://drive.google.com/file/d/1LMvEY1_5RbMshb0T0eQK2K7H2SPOwkQi/view?usp=drivesdk) |
+| 4.3 | [Передача файла по TCP с возобновлением загрузки](4_client_server/task_3_groovy/README.md) | Groovy | [Видео](https://drive.google.com/file/d/1aneSFARdrQ7qxNGcXeu87Kjd_g3vtHqp/view?usp=drivesdk) |
+| 4.4 | [TCP сервис поиска общих свободных промежутков двух расписаний](4_client_server/task_4_fsharp/README.md) | F# | [Видео](https://drive.google.com/file/d/1ihRwFVeOWpELWkZ-OE5OE2oz_b3IrQ0q/view?usp=drivesdk) |
 
 ### 4.1. TCP сервис расчёта стоимости доставки по весу и габаритам
 
