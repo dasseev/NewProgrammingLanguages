@@ -63,7 +63,6 @@ fn find_parallel(
             let handle = thread::Builder::new()
                 .name(format!("prefix-{worker}"))
                 .spawn_scoped(scope, move || {
-                    // Every worker owns its local output vector and only borrows input.
                     pairs.iter().skip(worker).step_by(workers)
                         .map(|&(a, b)| calculate_pair(lines, a, b))
                         .collect::<Vec<_>>()
