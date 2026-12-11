@@ -78,7 +78,6 @@ let response (line: string) =
         | _ -> "ERR COMMAND", false
     with RequestError code -> "ERR " + code, false
 
-// Bounded UTF-8 line framing. The rest of a long line is never treated as a command.
 let readLine (stream: Stream) =
     use buffer = new MemoryStream()
     let mutable finished = false
