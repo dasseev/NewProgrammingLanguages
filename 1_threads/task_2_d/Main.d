@@ -87,7 +87,6 @@ Matrix readMatrix(string path)
             }
         }
     }
-    // Immutable storage may be safely read by all worker threads.
     return Matrix(rows, columns, values.idup);
 }
 
@@ -144,7 +143,6 @@ class SearchWorker : Thread
 
     private void search()
     {
-        // Each worker owns its own result array.
         points = findRows(matrix, maxima, firstRow, step);
     }
 }
@@ -155,7 +153,6 @@ ParallelResult findParallel(Matrix matrix, immutable(long)[] maxima, size_t requ
     SearchWorker[] workers;
     workers.reserve(workerCount);
     size_t joined;
-    // Wait for already-started threads if starting or joining another one fails.
     scope (exit)
         foreach (index; joined .. workers.length)
             workers[index].join(false);

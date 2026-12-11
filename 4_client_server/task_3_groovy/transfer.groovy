@@ -15,7 +15,6 @@ class FileTransfer {
         (int) parsed
     }
 
-    // Read only the header, without consuming bytes belonging to the file.
     static String readLine(InputStream input, int limit = 128) {
         ByteArrayOutputStream line = new ByteArrayOutputStream()
         while (true) {
@@ -59,7 +58,6 @@ class FileTransfer {
 
     static void server(Path file, int port) {
         if (!Files.isRegularFile(file)) throw new IllegalArgumentException('Source must be a regular file')
-        // Freeze the source for the lifetime of this server, including all retries.
         byte[] snapshot = Files.readAllBytes(file)
         ServerSocket listener = new ServerSocket()
         listener.reuseAddress = true
@@ -122,7 +120,6 @@ class FileTransfer {
                     }
                 } finally { lock.release() }
             }
-            // No replacement of an existing result, even if it appeared during download.
             Files.move(part, target)
             println "Completed: ${target}; new bytes received: ${received}; final size: ${Files.size(target)}"
             return 0
