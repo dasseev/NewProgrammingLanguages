@@ -18,7 +18,6 @@ fun readSignal(path: Path): DoubleArray {
     val values = ArrayList<Double>()
     Files.newBufferedReader(path, Charsets.UTF_8).use { reader ->
         reader.lineSequence().forEachIndexed { lineIndex, rawLine ->
-            // PowerShell and some Windows editors can add a UTF-8 BOM.
             val line = if (lineIndex == 0) rawLine.removePrefix("\uFEFF") else rawLine
             val trimmed = line.trim()
             if (trimmed.isNotEmpty()) {
@@ -70,8 +69,6 @@ fun calculateParallel(signal: DoubleArray, maxLag: Int, threads: Int): ParallelR
     try {
         val futures = (0 until workers).map { worker ->
             pool.submit(Callable {
-                // Worker w owns lags w, w+workers, w+2*workers, ... .
-                // Its result array is private; the input signal is read-only.
                 val count = 1 + (maxLag - worker) / workers
                 val local = DoubleArray(count)
                 for (index in local.indices) {
@@ -81,7 +78,6 @@ fun calculateParallel(signal: DoubleArray, maxLag: Int, threads: Int): ParallelR
             })
         }
         val result = DoubleArray(lagCount)
-        // Only the main thread writes the final array, after Future.get().
         for (future in futures) {
             val local = try {
                 future.get()
@@ -94,7 +90,6 @@ fun calculateParallel(signal: DoubleArray, maxLag: Int, threads: Int): ParallelR
         }
         return ParallelResult(result, workers)
     } finally {
-        // Also cancels pending work if a worker fails.
         pool.shutdownNow()
     }
 }
