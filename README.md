@@ -119,12 +119,12 @@
 
 Каталог: `5_convert/`
 
-| № | Задача | Язык |
-|---|---|---|
-| 5.1 | [Конвертация LRC в SRT с расчётом времени окончания реплик](5_convert/task_1_julia/README.md) | Julia |
-| 5.2 | [Конвертация простого файла свойств в XML](5_convert/task_2_clojure/README.md) | Clojure |
-| 5.3 | [Конвертация TSV в ARFF с формированием описаний столбцов](5_convert/task_3_scala/README.md) | Scala |
-| 5.4 | [Преобразование текстового изображения PGM P2 в бинарное PGM P5](5_convert/task_4_zig/README.md) | Zig |
+| № | Задача | Язык | Видео |
+|---|---|---|---|
+| 5.1 | [Конвертация LRC в SRT с расчётом времени окончания реплик](5_convert/task_1_julia/README.md) | Julia | [Видео](https://drive.google.com/file/d/1DAwmELsPaDDlBPjoAPLZQ2nfXKN7foc0/view?usp=drivesdk) |
+| 5.2 | [Конвертация простого файла свойств в XML](5_convert/task_2_clojure/README.md) | Clojure | [Видео](https://drive.google.com/file/d/18_U7RZ5vyiqqyOBt_WyjXFpBodBIsERJ/view?usp=drivesdk) |
+| 5.3 | [Конвертация TSV в ARFF с формированием описаний столбцов](5_convert/task_3_scala/README.md) | Scala | [Видео](https://drive.google.com/file/d/1Q3-zoceJy9weqGThJvAdKU7a9LIhIoKe/view?usp=drivesdk) |
+| 5.4 | [Преобразование текстового изображения PGM P2 в бинарное PGM P5](5_convert/task_4_zig/README.md) | Zig | [Видео](https://drive.google.com/file/d/124SlAuQr1PPV2mmTSUil-hPQN58PFURU/view?usp=drivesdk) |
 
 ### 5.1. Конвертация LRC в SRT с расчётом времени окончания реплик
 
