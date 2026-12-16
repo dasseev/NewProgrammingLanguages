@@ -45,3 +45,7 @@ Format-Hex -LiteralPath 'result.pgm'
 ```
 
 Для образца вывод заканчивается на `00 40 80 FF`. Справка — `--help`. При ошибке выводится её причина, код завершения — 2.
+
+## Видео
+
+[Видео по заданию 5.4 — Zig](https://drive.google.com/file/d/124SlAuQr1PPV2mmTSUil-hPQN58PFURU/view?usp=drivesdk)
